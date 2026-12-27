@@ -1470,11 +1470,34 @@ vnotex--TitleBarContainer > QWidget {
 }
 
 vnotex--TitleBarContainer QToolBar {
-    padding: 2px 6px;
+    padding: 0px 6px;
+    spacing: 1px;
+    margin: 0px;
 }
 
 vnotex--TitleBarContainer QToolButton {
     background-color: transparent;
+    border: none;
+    border-radius: 4px;
+    margin: 0px 1px;
+    padding: 1px 6px;
+}
+
+vnotex--TitleBarContainer QToolButton[popupMode="1"] {
+    padding-right: 16px;
+}
+
+vnotex--TitleBarContainer QToolButton:hover {
+    background-color: #F2ECE4;
+    border: none;
+    color: #2A1F22;
+}
+
+vnotex--TitleBarContainer QToolButton:checked,
+vnotex--TitleBarContainer QToolButton:pressed {
+    background-color: #F4CFC1;
+    border: none;
+    color: #6E180B;
 }
 
 vnotex--TitleBarContainer QMenu {
@@ -1539,8 +1562,9 @@ QToolBar {
 vnotex--TitleToolBar2 {
     background-color: #F7F5F2;
     border: none;
-    padding: 2px 6px;
-    spacing: 3px;
+    padding: 0px 6px;
+    spacing: 1px;
+    margin: 0px;
 }
 
 /* Dock inner toolbars blend seamlessly with sidebar (no half-width white bar left of search icon) */
