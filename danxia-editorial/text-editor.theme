@@ -64,6 +64,9 @@
         "TableHeader": {
             "background-color": "@palette#bg3_5",
             "bold": true
+        },
+        "ContentMargin": {
+            "background-color": "#FFFEFC"
         }
     },
     "//comment": "Override the Text style in editor-styles",
