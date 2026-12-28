@@ -1749,6 +1749,38 @@ vnotex--ViewSplit2 QTabBar::tab:top:selected {
     font-weight: 600;
 }
 
+/* Keep the top-right corner buttons (Open Windows + Menu) flush with the tab bar.
+ * Do not set min-height here: ViewSplit2::eventFilter caches resize height via
+ * cornerWidget()->setMinimumHeight(height), which can lock an overflowed height. */
+vnotex--ViewSplit2 QWidget[ViewSplitCornerWidget="true"] {
+    background-color: #F7F5F2;
+    border: none;
+    border-bottom: 1px solid #E5DFD7;
+    padding: 0px;
+    margin: 0px;
+}
+
+vnotex--ViewSplit2 QWidget[ViewSplitCornerWidget="true"] QToolButton {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 3px 6px;
+    margin: 2px 1px;
+}
+
+vnotex--ViewSplit2 QWidget[ViewSplitCornerWidget="true"] QToolButton:hover {
+    background-color: #F2ECE4;
+    border: 1px solid #E5DFD7;
+    color: #2A1F22;
+}
+
+vnotex--ViewSplit2 QWidget[ViewSplitCornerWidget="true"] QToolButton:checked,
+vnotex--ViewSplit2 QWidget[ViewSplitCornerWidget="true"] QToolButton:pressed {
+    background-color: #F4CFC1;
+    border: 1px solid #D97A62;
+    color: #6E180B;
+}
+
 /* =========================================================================
    Native Desktop Dialogs (新建笔记本 / 设置 / 确认弹窗) — Editorial Style
    ========================================================================= */
