@@ -1474,9 +1474,21 @@ vnotex--TitleBarContainer > QWidget {
     border: none;
 }
 
+vnotex--TitleBarContainer > QWidget > QToolButton {
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 0px;
+    margin: 1px 1px;
+    min-width: 18px;
+    max-width: 20px;
+    min-height: 16px;
+    max-height: 18px;
+}
+
 vnotex--TitleBarContainer QToolBar {
-    padding: 0px 6px;
-    spacing: 1px;
+    padding: 0px 4px;
+    spacing: 2px;
     margin: 0px;
 }
 
@@ -1485,7 +1497,7 @@ vnotex--TitleBarContainer QToolButton {
     border: none;
     border-radius: 4px;
     margin: 0px 1px;
-    padding: 1px 6px;
+    padding: 1px 5px;
 }
 
 vnotex--TitleBarContainer QToolButton[popupMode="1"] {
@@ -1503,6 +1515,58 @@ vnotex--TitleBarContainer QToolButton:pressed {
     background-color: #F4CFC1;
     border: none;
     color: #6E180B;
+}
+
+/* CRITICAL: UnitedEntry::setupUI() runs BEFORE TitleToolBar2 is reparented into
+ * TitleBarContainer, and calls setMinimumHeight(m_comboBox->sizeHint().height() + 2).
+ * Matching vnotex--UnitedEntry / vnotex--TitleToolBar2 here ensures compact sizing
+ * takes effect during construction instead of locking in the global form height. */
+vnotex--UnitedEntry QComboBox,
+vnotex--TitleToolBar2 QComboBox,
+vnotex--TitleBarContainer QComboBox {
+    background-color: #FFFFFF;
+    color: #2A1F22;
+    border: 1px solid #D6CEC5;
+    border-radius: 5px;
+    padding: 0px 4px;
+    min-height: 18px;
+}
+
+vnotex--UnitedEntry QComboBox:focus,
+vnotex--UnitedEntry QComboBox:on,
+vnotex--TitleToolBar2 QComboBox:focus,
+vnotex--TitleToolBar2 QComboBox:on,
+vnotex--TitleBarContainer QComboBox:focus,
+vnotex--TitleBarContainer QComboBox:on {
+    border: 1px solid #C84B31;
+    padding: 0px 4px;
+}
+
+vnotex--UnitedEntry QComboBox::drop-down,
+vnotex--TitleToolBar2 QComboBox::drop-down,
+vnotex--TitleBarContainer QComboBox::drop-down {
+    width: 18px;
+}
+
+vnotex--UnitedEntry QLineEdit,
+vnotex--TitleToolBar2 QLineEdit,
+vnotex--TitleBarContainer QLineEdit {
+    background-color: #FFFFFF;
+    color: #2A1F22;
+    border: 1px solid #D6CEC5;
+    border-radius: 5px;
+    padding: 0px 4px;
+    min-height: 16px;
+}
+
+vnotex--UnitedEntry QComboBox QLineEdit,
+vnotex--TitleToolBar2 QComboBox QLineEdit,
+vnotex--TitleBarContainer QComboBox QLineEdit {
+    border: none;
+    background-color: transparent;
+    padding: 0px 4px;
+    margin: 0px;
+    min-height: 16px;
 }
 
 vnotex--TitleBarContainer QMenu {
@@ -1567,8 +1631,8 @@ QToolBar {
 vnotex--TitleToolBar2 {
     background-color: #F7F5F2;
     border: none;
-    padding: 0px 6px;
-    spacing: 1px;
+    padding: 0px 4px;
+    spacing: 2px;
     margin: 0px;
 }
 
@@ -1614,8 +1678,8 @@ QTreeView, QListView {
 /* NotebookNodeDelegate::sizeHint() in VNote 4.21.0 uses ItemViewUtils::verticalChrome(),
  * so QSS padding on ::item controls row height without changing font size. */
 QTreeView::item, QListView::item {
-    padding: 4px 10px;
-    margin: 1px 2px;
+    padding: 3px 6px;
+    margin: 0px 1px;
     border: none;
     border-left: 3px solid transparent;
     border-top-left-radius: 0px;
@@ -1625,10 +1689,10 @@ QTreeView::item, QListView::item {
     color: #3D3532;
 }
 
-/* Keep note list font at default size; padding increases row height in VNote 4.21.0. */
+/* Keep note list font at default size; padding controls row height in VNote 4.21+. */
 vnotex--NotebookNodeView::item {
-    padding: 8px 10px;
-    margin: 2px 2px;
+    padding: 4px 6px;
+    margin: 0px 1px;
 }
 
 QTreeView::item:hover, QListView::item:hover {
@@ -1699,8 +1763,8 @@ QTreeView::branch:open:has-children:has-siblings {
 
 vnotex--FileListView::item {
     border-bottom: none;
-    padding: 8px 10px;
-    margin: 3px 2px;
+    padding: 4px 6px;
+    margin: 0px 1px;
     border-top-left-radius: 0px;
     border-bottom-left-radius: 0px;
     border-top-right-radius: 6px;
